@@ -1,3 +1,4 @@
+import { PLATFORM_WHATSAPP } from "@/lib/whatsapp-contact";
 import { formatAmount } from "@/lib/format";
 import { localeOf, type SiteLocale } from "@/lib/seo";
 type Line={name:string;quantity:number;unit:number};
@@ -17,6 +18,6 @@ export function serviceMessage(input:{business:string;service:string;date:string
 export function shareProductMessage(name:string,url:string,lang:string){
  return words[localeOf(lang)].share+": "+name+"\n"+url;
 }
-export function whatsappLink(message:string,phone=""){
+export function whatsappLink(message:string,phone=PLATFORM_WHATSAPP){
  return "https://wa.me/"+phone.replace(/\D/g,"")+"?text="+encodeURIComponent(message);
 }

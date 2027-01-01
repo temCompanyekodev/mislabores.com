@@ -43,7 +43,7 @@ export function ProductDetail({slug,id}:{slug:string;id:string}){
    <div className="flex items-center gap-3"><button onClick={()=>setQty(n=>Math.max(1,n-1))} aria-label="Reducir cantidad" className="rounded-lg border p-2"><Minus size={16}/></button><span>{qty}</span><button onClick={()=>setQty(n=>Math.min(99,n+1))} aria-label="Aumentar cantidad" className="rounded-lg border p-2"><Plus size={16}/></button></div>
    <button onClick={add} disabled={!!((item.options?.sizes?.length&&!size)||(item.options?.colors?.length&&!color))} className="disabled:opacity-50 flex w-full items-center justify-center gap-2 rounded-xl bg-primary p-3 font-semibold text-primary-foreground"><ShoppingBag size={18}/> {ui("add")}</button>
    {added && <Link href="/carrito" className="text-sm font-semibold underline">{ui("added")} · {ui("viewCart")}</Link>}
-   <a href={whatsappLink(shareProductMessage(item.name,localizedUrl("/tiendas/"+slug+"/productos/"+id,localeOf(lang)),lang))} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm underline"><MessageCircle size={16}/> {ui("shareWa")}</a>
+   <a href={whatsappLink(shareProductMessage(item.name,localizedUrl("/tiendas/"+slug+"/productos/"+id,localeOf(lang)),lang),"")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm underline"><MessageCircle size={16}/> {ui("shareWa")}</a>
    <button onClick={share} className="flex items-center gap-2 text-sm underline"><Share2 size={16}/> {ui("share")}</button>
   </div>
  </div>

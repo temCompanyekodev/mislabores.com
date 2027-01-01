@@ -21,7 +21,7 @@ export function SectorDirectory({ sectorSlug }: { sectorSlug: string }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCity, setSelectedCity] = useState<string>("todas");
   const [selectedCategory, setSelectedCategory] = useState<string>("todas");
-  const [viewMode, setViewMode] = useState<"split" | "grid">("split");
+  const [viewMode, setViewMode] = useState<"split" | "grid">(sectorSlug === "restaurantes" ? "grid" : "split");
 
   // Extraer las categorías únicas de este sector (ej. Cafetería, Comida local, Pizzería)
   const categories = useMemo(() => {
@@ -77,7 +77,7 @@ export function SectorDirectory({ sectorSlug }: { sectorSlug: string }) {
               </select>
             </div>
 
-            <div className="hidden lg:flex bg-muted p-1 rounded-full border ml-2 shrink-0">
+            {!isRestaurant && <div className="hidden lg:flex bg-muted p-1 rounded-full border ml-2 shrink-0">
               <button 
                 onClick={() => setViewMode("split")}
                 className={`p-2 rounded-full transition-all ${viewMode === "split" ? "bg-background shadow-sm text-primary" : "text-muted-foreground hover:text-foreground"}`}
@@ -90,7 +90,7 @@ export function SectorDirectory({ sectorSlug }: { sectorSlug: string }) {
               >
                 <LayoutGrid className="size-5" />
               </button>
-            </div>
+            </div>}
           </div>
         </div>
 
@@ -202,7 +202,7 @@ export function SectorDirectory({ sectorSlug }: { sectorSlug: string }) {
         </div>
 
         {/* MAPA STICKY */}
-        {viewMode === "split" && (
+        {!isRestaurant && viewMode === "split" && (
           <div className="w-full lg:w-[400px] xl:w-[450px] h-[400px] lg:h-[calc(100vh-120px)] lg:sticky lg:top-24 rounded-2xl overflow-hidden shadow-lg border border-border/60 shrink-0">
             <MapViewWrapper 
               businesses={filteredBusinesses} 

@@ -17,17 +17,20 @@ const copy={
  fr:{title:"Finaliser la commande",back:"Retour au panier",details:"Coordonnées et livraison",intro:"Renseignez vos coordonnées pour identifier votre demande. Vous pourrez vérifier et envoyer le message sur WhatsApp.",name:"Nom complet",phone:"Téléphone de contact",city:"Ville",district:"Quartier",address:"Adresse ou point de repère",notes:"Détails supplémentaires (facultatif)",select:"Sélectionnez une ville",summary:"Résumé de la commande",send:"Envoyer la commande",ready:"Message préparé. Confirmez l’envoi sur WhatsApp.",empty:"Votre panier est vide.",unit:"Prix unitaire",total:"Total estimé"}
 };
 export function CheckoutForm(){
- const {items}=useCart();const {lang,currency}=useApp();const t=copy[lang==="fr"?"fr":lang==="en"?"en":"es"];
+ const {items,clearCart}=useCart();const {lang,currency}=useApp();const t=copy[lang==="fr"?"fr":lang==="en"?"en":"es"];
  const [preparedLink,setPreparedLink]=useState("");
+ const [completed,setCompleted]=useState(false);
+ const confirmCopy=lang==="fr"?{button:"J’ai envoyé la commande",done:"Panier vidé",note:"Confirmez ici après avoir envoyé le message sur WhatsApp."}:lang==="en"?{button:"I sent the order",done:"Cart cleared",note:"Confirm here after sending the message on WhatsApp."}:{button:"Ya envié el pedido",done:"Carrito vaciado",note:"Confirma aquí después de enviar el mensaje en WhatsApp."};
  const total=items.reduce((n,i)=>n+productPrice(i,currency)*i.quantity,0);
  const field="mt-2 h-11 w-full rounded-lg border bg-background px-3 font-normal";
+ if(completed)return <Container className="py-12"><h1 className="text-3xl font-bold">{confirmCopy.done}</h1><Link href="/tiendas" className="mt-4 inline-block underline">{lang==="fr"?"Explorer les boutiques":lang==="en"?"Explore stores":"Explorar tiendas"}</Link></Container>;
  if(!items.length)return <Container className="py-12"><h1 className="text-3xl font-bold">{t.title}</h1><p className="mt-4">{t.empty}</p><Link href="/carrito" className="mt-4 inline-block underline">{t.back}</Link></Container>;
  function submit(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();const f=new FormData(e.currentTarget);
   const customer={name:String(f.get("name")||"").trim(),phone:String(f.get("phone")||"").trim(),city:String(f.get("city")||""),district:String(f.get("district")||"").trim(),address:String(f.get("address")||"").trim(),notes:String(f.get("notes")||"").trim()};
   if(!customer.name||!customer.phone||!customer.city||!customer.district||!customer.address)return;
   const message=checkoutMessage(items[0].restaurantName,items.map(i=>({name:i.name,quantity:i.quantity,unit:productPrice(i,currency)})),currency,lang,customer);
-  const link=whatsappLink(message,items[0].restaurantWhatsapp);setPreparedLink(link);window.open(link,"_blank","noopener,noreferrer");
+  const link=whatsappLink(message);setPreparedLink(link);window.open(link,"_blank","noopener,noreferrer");
  }
  return <Container className="py-8 sm:py-12">
  <Link href="/carrito" className="inline-flex items-center gap-2 text-sm text-muted-foreground"><ArrowLeft size={16}/>{t.back}</Link>
@@ -41,7 +44,7 @@ export function CheckoutForm(){
  <label className="block text-sm font-semibold">{t.address}<input required name="address" maxLength={200} autoComplete="street-address" className={field}/></label>
  <label className="block text-sm font-semibold">{t.notes}<textarea name="notes" maxLength={500} rows={3} className={field+" h-auto py-3"}/></label>
  <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground"><MessageCircle size={18}/>{t.send}</button>
- {preparedLink&&<p role="status" className="text-sm text-muted-foreground">{t.ready} <a href={preparedLink} target="_blank" rel="noreferrer" className="font-semibold underline">WhatsApp ↗</a></p>}
+ {preparedLink&&<div role="status" className="space-y-3 rounded-xl border p-4 text-sm"><p>{t.ready} <a href={preparedLink} target="_blank" rel="noreferrer" className="font-semibold underline">WhatsApp ↗</a></p><p className="text-muted-foreground">{confirmCopy.note}</p><button type="button" onClick={()=>{clearCart();setPreparedLink("");setCompleted(true)}} className="rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground">{confirmCopy.button}</button></div>}
  </form>
  <aside className="rounded-2xl border bg-card p-5"><h2 className="flex items-center gap-2 text-xl font-bold"><ClipboardList size={19}/>{t.summary}</h2><p className="mt-2 text-sm text-muted-foreground">{items[0].restaurantName}</p>
  <div className="mt-4 divide-y">{items.map(i=><div key={i.id} className="flex items-center gap-3 py-3"><CartItemImage item={i}/><div className="min-w-0 flex-1"><p className="font-semibold">{i.name}</p><p className="text-sm text-muted-foreground">{i.quantity} × {formatAmount(productPrice(i,currency),currency)}</p></div></div>)}</div>

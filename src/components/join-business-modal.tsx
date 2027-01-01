@@ -1,6 +1,7 @@
 // src/components/join-business-modal.tsx
 "use client";
 
+import { PLATFORM_WHATSAPP } from "@/lib/whatsapp-contact";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, ChevronRight, FileText, Store } from "lucide-react";
@@ -39,7 +40,7 @@ export function JoinBusinessModal({ triggerText }: { triggerText: string }) {
     message += `_He aceptado los términos y condiciones de uso._`;
 
     // Reemplaza este número con el número de soporte de la plataforma
-    const supportWhatsapp = "240555000000"; 
+    const supportWhatsapp = PLATFORM_WHATSAPP; 
     
     window.open(`https://wa.me/${supportWhatsapp}?text=${encodeURIComponent(message)}`, "_blank");
     

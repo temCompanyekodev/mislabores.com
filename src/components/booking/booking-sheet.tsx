@@ -291,7 +291,7 @@ function SummaryStep({ business }: { business: Business }) {
 
   const handleConfirm = () => {
     const message=serviceMessage({business:business.name,service:draft.serviceName||"",date:draft.date||"",time:draft.time||"",duration:draft.serviceDuration||0,price:draft.servicePrice||0,currency,lang,name:draft.clientName,phone:draft.clientPhone,notes:draft.clientNotes});
-    window.open(whatsappLink(message,business.whatsapp), "_blank");
+    window.open(whatsappLink(message), "_blank");
     setStep("success");
   };
 

@@ -1,3 +1,4 @@
+import { PLATFORM_WHATSAPP } from "@/lib/whatsapp-contact";
 // src/app/negocios/[slug]/page.tsx
 import Link from "next/link";
 import Image from "next/image";
@@ -45,7 +46,7 @@ export default async function BusinessDetailPage({
   const waMessage = encodeURIComponent(
     `Hola ${business.name}, os contacto desde Mis Labores. Me gustaría hacer una consulta/pedido.`
   );
-  const whatsappUrl = `https://wa.me/${business.whatsapp}?text=${waMessage}`;
+  const whatsappUrl = `https://wa.me/${PLATFORM_WHATSAPP}?text=${waMessage}`;
   
   const isRestaurant = business.sector === "restaurantes";
 

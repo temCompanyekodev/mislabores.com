@@ -1,6 +1,7 @@
 "use client";
 import { Mail } from "lucide-react";
-const whatsapp=process.env.NEXT_PUBLIC_WHATSAPP_CONTACT || "240555000000";
+import { PLATFORM_WHATSAPP } from "@/lib/whatsapp-contact";
+const whatsapp=PLATFORM_WHATSAPP;
 export function SocialContact({compact=false}:{compact?:boolean}){
  return <div className={compact?"flex flex-wrap items-center justify-center gap-3":"space-y-3"}>
   <a href="mailto:hola@mislabores.com" className="inline-flex items-center gap-2 hover:underline"><Mail size={16}/><span>hola@mislabores.com</span></a>
